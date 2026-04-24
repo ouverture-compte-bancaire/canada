@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Formulaire d'Ouverture de Compte Bancaire - Travel Cheque Canada</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#d52b1e;--dred:#a01f14;--gold:#c8a84b;
+  --navy:#0a3d2e;--navy2:#155c44;
+  --bg:#f4f1ec;--border:#dcd7ce;--muted:#8a8278;--text:#1e1e1e;
+  --orange:#e87722;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Lato',sans-serif;
+  background:var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(0,0,0,.02) 39px,rgba(0,0,0,.02) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(0,0,0,.02) 39px,rgba(0,0,0,.02) 40px);
+  color:var(--text);min-height:100vh;padding:36px 16px 60px;
+}
+.wrap{max-width:860px;margin:0 auto;}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+  border-radius:18px 18px 0 0;
+  padding:clamp(14px,3vw,26px) clamp(10px,3vw,28px);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  box-shadow:0 6px 30px rgba(0,0,0,.28);
+}
+.h-top{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;}
+.logo-circle{
+  width:70px;height:70px;border-radius:50%;
+  background:linear-gradient(135deg,var(--orange),#c85a00);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 14px rgba(0,0,0,.4);flex-shrink:0;
+}
+.logo-circle svg{width:60px;height:60px;}
+.h-texts{text-align:center;}
+.h-brand{font-size:clamp(.6rem,.9vw,.72rem);letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:700;}
+.h-title{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,3.5vw,2rem);color:#fff;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.5);}
+.h-sub{font-size:clamp(.58rem,1.1vw,.7rem);color:#a8d5c2;letter-spacing:.08em;margin-top:3px;}
+.guarantee-badge{
+  background:rgba(200,168,75,.15);border:1px solid rgba(200,168,75,.4);
+  border-radius:20px;padding:5px 18px;
+  font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);font-weight:700;
+}
+.red-strip{
+  background:var(--red);height:5px;
+  background-image:repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(255,255,255,.13) 20px,rgba(255,255,255,.13) 40px);
+}
+.card{background:#fff;border:1px solid var(--border);border-top:none;padding:36px 40px 30px;}
+.bot{background:#f9f7f3;border:1px solid var(--border);border-top:none;padding:36px 40px 36px;}
+
+/* SECTIONS */
+.sec{display:flex;align-items:center;gap:12px;font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);border-bottom:2px solid var(--red);padding-bottom:10px;margin-bottom:24px;}
+.snum{background:var(--red);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Lato',sans-serif;font-size:.78rem;font-weight:700;flex-shrink:0;}
+
+/* GRID */
+.grid{display:grid;gap:18px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:1fr 1fr 1fr;}
+.full{grid-column:1/-1;}
+.mb{margin-bottom:18px;}.mt{margin-top:18px;}
+
+/* FIELDS */
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+.field input,.field select,.field textarea{
+  border:1.5px solid var(--border);border-radius:8px;
+  padding:10px 14px;font-size:.95rem;font-family:'Lato',sans-serif;
+  background:#fafaf8;color:var(--text);
+  transition:border-color .2s,box-shadow .2s;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(213,43,30,.1);
+}
+.field select{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;
+}
+
+/* RADIO / CHECKBOX */
+.rrow{display:flex;gap:20px;flex-wrap:wrap;padding:8px 0;}
+.rrow label{display:flex;align-items:center;gap:7px;font-size:.88rem;cursor:pointer;color:var(--text);}
+.rrow input[type=radio]{accent-color:var(--red);width:15px;height:15px;}
+
+/* FRAIS CHECKBOXES */
+.frais-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;}
+.frais-opt{
+  border:2px solid var(--border);border-radius:10px;padding:14px 20px;
+  cursor:pointer;transition:border-color .2s,background .2s;
+  display:flex;align-items:center;gap:10px;font-size:.95rem;font-weight:700;
+  color:var(--navy);background:#fafaf8;min-width:120px;justify-content:center;
+}
+.frais-opt input{accent-color:var(--orange);width:16px;height:16px;cursor:pointer;}
+.frais-opt:has(input:checked){border-color:var(--orange);background:rgba(232,119,34,.07);}
+
+/* SIGNATURE */
+.sig-wrap{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;}
+.sig-toolbar{
+  background:#f5f3ef;border-bottom:1px solid var(--border);
+  padding:8px 12px;display:flex;align-items:center;justify-content:space-between;
+}
+.sig-toolbar span{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+.sig-clear{
+  background:none;border:1px solid var(--border);border-radius:6px;
+  padding:4px 12px;font-size:.72rem;font-family:'Lato',sans-serif;
+  cursor:pointer;color:var(--muted);transition:border-color .2s,color .2s;
+}
+.sig-clear:hover{border-color:var(--red);color:var(--red);}
+canvas#sigCanvas{display:block;width:100%;height:140px;cursor:crosshair;touch-action:none;}
+
+/* FOOTER */
+.footer-bar{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+  border-radius:0 0 18px 18px;
+  padding:28px 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  box-shadow:0 6px 30px rgba(0,0,0,.25);
+}
+.footer-brand{display:flex;align-items:center;gap:12px;}
+.footer-logo{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--orange),#c85a00);
+  display:flex;align-items:center;justify-content:center;
+}
+.footer-logo svg{width:48px;height:48px;}
+.footer-txt{color:#a8d5c2;font-size:.7rem;letter-spacing:.05em;}
+.footer-txt strong{color:#fff;display:block;font-size:.85rem;letter-spacing:.08em;}
+
+.bsend{
+  background:linear-gradient(135deg,var(--orange) 0%,#c85a00 100%);
+  color:#fff;border:none;border-radius:10px;
+  padding:14px 40px;font-size:1rem;font-weight:700;
+  font-family:'Lato',sans-serif;cursor:pointer;
+  box-shadow:0 4px 18px rgba(232,119,34,.4);
+  transition:transform .15s,box-shadow .15s;letter-spacing:.04em;
+}
+.bsend:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(232,119,34,.55);}
+.bsend:active{transform:translateY(0);}
+
+.note{font-size:.72rem;color:#aaa;margin-top:16px;text-align:center;line-height:1.6;}
+
+@media(max-width:600px){
+  .card,.bot{padding:22px 16px;}
+  .footer-bar{padding:20px 16px;flex-direction:column;align-items:center;text-align:center;}
+  .g2,.g3{grid-template-columns:1fr;}
+  .frais-row{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="h-top">
+    <div class="logo-circle">
+      <!-- Canada Bank Logo -->
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Feuille d'érable stylisée -->
+        <circle cx="30" cy="30" r="28" fill="white" fill-opacity="0.15" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+        <text x="30" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="bold" fill="white" letter-spacing="0.5">CANADA</text>
+        <text x="30" y="32" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="bold" fill="white" letter-spacing="0.5">BANK</text>
+        <!-- Feuille d'érable mini -->
+        <path d="M30 36 L28 40 L26 39 L27.5 42 L24 42 L25 44 L30 43 L35 44 L36 42 L32.5 42 L34 39 L32 40 Z" fill="white" fill-opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="h-texts">
+      <div class="h-brand">Travel Cheque Canada</div>
+      <div class="h-title">Formulaire d'Ouverture de Compte Bancaire</div>
+      <div class="h-sub">Canada Bank — Service Clientèle International</div>
+    </div>
+  </div>
+  <div class="guarantee-badge">✦ Garantie de Prise en Charge ✦</div>
+</div>
+<div class="red-strip"></div>
+
+<!-- IDENTIFICATION -->
+<div class="card">
+  <div class="sec"><div class="snum">1</div>Identification du Titulaire</div>
+
+  <div class="grid g2 mb">
+    <div class="field">
+      <label>Nom de famille à la naissance <span style="color:var(--red)">*</span></label>
+      <input type="text" name="nom" id="nom" required placeholder="Nom de famille"/>
+    </div>
+    <div class="field">
+      <label>Prénom(s) <span style="color:var(--red)">*</span></label>
+      <input type="text" name="prenom" id="prenom" required placeholder="Prénom(s)"/>
+    </div>
+  </div>
+
+  <div class="grid g2 mb">
+    <div class="field">
+      <label>Sexe <span style="color:var(--red)">*</span></label>
+      <div class="rrow">
+        <label><input type="radio" name="sexe" value="Masculin" required/> Masculin</label>
+        <label><input type="radio" name="sexe" value="Féminin"/> Féminin</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Date et lieu de naissance <span style="color:var(--red)">*</span></label>
+      <input type="text" name="ddn_lieu" id="ddn_lieu" required placeholder="JJ/MM/AAAA — Ville, Pays"/>
+    </div>
+  </div>
+
+  <div class="grid g2 mb">
+    <div class="field">
+      <label>Nationalité <span style="color:var(--red)">*</span></label>
+      <input type="text" name="nationalite" id="nationalite" required placeholder="Ex : Ivoirienne, Française..."/>
+    </div>
+    <div class="field">
+      <label>État civil actuel <span style="color:var(--red)">*</span></label>
+      <div class="rrow">
+        <label><input type="radio" name="etat_civil" value="Célibataire" required/> Célibataire</label>
+        <label><input type="radio" name="etat_civil" value="Marié(e)"/> Marié(e)</label>
+        <label><input type="radio" name="etat_civil" value="Divorcé(e)"/> Divorcé(e)</label>
+        <label><input type="radio" name="etat_civil" value="Veuf/Veuve"/> Veuf/Veuve</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2 mb">
+    <div class="field">
+      <label>Langue(s) parlée(s) <span style="color:var(--red)">*</span></label>
+      <input type="text" name="langues" id="langues" required placeholder="Ex : Français, Anglais..."/>
+    </div>
+    <div class="field">
+      <label>Adresse de résidence <span style="color:var(--red)">*</span></label>
+      <input type="text" name="adresse" id="adresse" required placeholder="Rue, Commune, Pays"/>
+    </div>
+  </div>
+
+  <div class="grid g3 mb">
+    <div class="field">
+      <label>Téléphone <span style="color:var(--red)">*</span></label>
+      <input type="tel" name="tel" id="tel" required placeholder="+225 XX XX XX XX XX"/>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" id="email" placeholder="votre@email.com"/>
+    </div>
+    <div class="field">
+      <label>N° Passeport / Carte d'identité <span style="color:var(--red)">*</span></label>
+      <input type="text" name="num_id" id="num_id" required placeholder="Numéro du document"/>
+    </div>
+  </div>
+
+  <div class="grid g2 mb">
+    <div class="field">
+      <label>Emploi actuel <span style="color:var(--red)">*</span></label>
+      <input type="text" name="emploi" id="emploi" required placeholder="Intitulé du poste / Employeur"/>
+    </div>
+    <div class="field">
+      <label>Numéro(s) de compte bancaire</label>
+      <input type="text" name="num_compte" id="num_compte" placeholder="Si compte existant"/>
+    </div>
+  </div>
+</div>
+
+<!-- FRAIS -->
+<div class="bot">
+  <div class="sec"><div class="snum">2</div>Frais d'Ouverture de Compte</div>
+
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px;">Sélectionnez le montant correspondant à votre formule :</p>
+  <div class="frais-row">
+    <label class="frais-opt">
+      <input type="radio" name="frais" value="1200$"/> 1 200 $
+    </label>
+    <label class="frais-opt">
+      <input type="radio" name="frais" value="1800$"/> 1 800 $
+    </label>
+    <label class="frais-opt">
+      <input type="radio" name="frais" value="2200$"/> 2 200 $
+    </label>
+  </div>
+</div>
+
+<!-- SIGNATURE -->
+<div class="card" style="border-top:1px solid var(--border);margin-top:0;">
+  <div class="sec"><div class="snum">3</div>Signature du Client</div>
+
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;">Veuillez apposer votre signature dans le cadre ci-dessous.</p>
+  <div class="sig-wrap">
+    <div class="sig-toolbar">
+      <span>Zone de signature</span>
+      <button type="button" class="sig-clear" onclick="clearSig()">✕ Effacer</button>
+    </div>
+    <canvas id="sigCanvas" width="800" height="140"></canvas>
+  </div>
+</div>
+
+<!-- FOOTER / SUBMIT -->
+<div class="footer-bar">
+  <div class="footer-brand">
+    <div class="footer-logo">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" fill="white" fill-opacity="0.15" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+        <text x="30" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="bold" fill="white" letter-spacing="0.5">CANADA</text>
+        <text x="30" y="32" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="bold" fill="white" letter-spacing="0.5">BANK</text>
+        <path d="M30 36 L28 40 L26 39 L27.5 42 L24 42 L25 44 L30 43 L35 44 L36 42 L32.5 42 L34 39 L32 40 Z" fill="white" fill-opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="footer-txt">
+      <strong>Canada Bank</strong>
+      Travel Cheque Canada — Service International
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;">
+    <button class="bsend" onclick="envoyer()">&#9993; Soumettre la Demande</button>
+    <p class="note">&#128274; Vos données sont transmises de manière sécurisée.</p>
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<script>
+/* ---- SIGNATURE ---- */
+var sigC=document.getElementById('sigCanvas');
+var sigX=sigC.getContext('2d');
+var drawing=false;
+sigX.strokeStyle='#0d1b2a';sigX.lineWidth=2.2;sigX.lineCap='round';sigX.lineJoin='round';
+
+function pos(e){
+  var r=sigC.getBoundingClientRect();
+  var scx=sigC.width/r.width;
+  var scy=sigC.height/r.height;
+  if(e.touches){
+    return{x:(e.touches[0].clientX-r.left)*scx,y:(e.touches[0].clientY-r.top)*scy};
+  }
+  return{x:(e.clientX-r.left)*scx,y:(e.clientY-r.top)*scy};
+}
+sigC.addEventListener('mousedown',function(e){drawing=true;var p=pos(e);sigX.beginPath();sigX.moveTo(p.x,p.y);});
+sigC.addEventListener('mousemove',function(e){if(!drawing)return;var p=pos(e);sigX.lineTo(p.x,p.y);sigX.stroke();});
+sigC.addEventListener('mouseup',function(){drawing=false;});
+sigC.addEventListener('mouseleave',function(){drawing=false;});
+sigC.addEventListener('touchstart',function(e){e.preventDefault();drawing=true;var p=pos(e);sigX.beginPath();sigX.moveTo(p.x,p.y);},{passive:false});
+sigC.addEventListener('touchmove',function(e){e.preventDefault();if(!drawing)return;var p=pos(e);sigX.lineTo(p.x,p.y);sigX.stroke();},{passive:false});
+sigC.addEventListener('touchend',function(){drawing=false;});
+
+function clearSig(){sigX.clearRect(0,0,sigC.width,sigC.height);}
+
+/* ---- HELPERS ---- */
+function fv(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+function getChecked(name){
+  var el=document.querySelector('[name="'+name+'"]:checked');
+  return el?el.value:'Non renseigné';
+}
+
+/* ---- ENVOI ---- */
+function envoyer(){
+  var ok=true;
+  document.querySelectorAll('[required]').forEach(function(el){
+    if(el.type==='radio'){
+      var any=document.querySelector('[name="'+el.name+'"]:checked');
+      if(!any){el.closest('.rrow')||el.parentNode;ok=false;}
+    } else {
+      if(!el.value.trim()){el.style.borderColor='var(--red)';ok=false;}
+      else el.style.borderColor='';
+    }
+  });
+  if(!document.querySelector('[name="sexe"]:checked')){alert('Veuillez sélectionner le sexe.');return;}
+  if(!ok){alert('Veuillez remplir tous les champs obligatoires.');return;}
+
+  var nom=(fv('nom')||'')+' '+(fv('prenom')||'');
+
+  var lignes=[
+    '======================================================',
+    '  FORMULAIRE D\'OUVERTURE DE COMPTE BANCAIRE',
+    '  TRAVEL CHEQUE CANADA — CANADA BANK',
+    '======================================================',
+    '',
+    'IDENTIFICATION',
+    'Nom de famille      : '+fv('nom'),
+    'Prénom(s)           : '+fv('prenom'),
+    'Sexe                : '+getChecked('sexe'),
+    'Date & lieu naiss.  : '+fv('ddn_lieu'),
+    'Nationalité         : '+fv('nationalite'),
+    'État civil          : '+getChecked('etat_civil'),
+    'Langue(s) parlée(s) : '+fv('langues'),
+    '',
+    'COORDONNÉES',
+    'Adresse résidence   : '+fv('adresse'),
+    'Téléphone           : '+fv('tel'),
+    'Email               : '+(fv('email')||'-'),
+    'N° Passeport/CI     : '+fv('num_id'),
+    '',
+    'ACTIVITÉ',
+    'Emploi actuel       : '+fv('emploi'),
+    'N° Compte bancaire  : '+(fv('num_compte')||'-'),
+    '',
+    'FRAIS D\'OUVERTURE',
+    'Montant sélectionné : '+getChecked('frais'),
+    '',
+    '======================================================'
+  ];
+
+  var message=lignes.join('\n');
+  var btn=document.querySelector('.bsend');
+  var orig=btn.innerHTML;
+  btn.innerHTML='⏳ Envoi en cours...';
+  btn.disabled=true;
+
+  fetch('https://api.web3forms.com/submit',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      access_key:'ab9b82a6-05d0-4eef-8e94-d67411b1ae25',
+      subject:'Ouverture Compte Bancaire — '+nom.trim(),
+      from_name:nom.trim(),
+      replyto:fv('email')||'noreply@canadabank.com',
+      message:message
+    })
+  })
+  .then(function(r){return r.json();})
+  .then(function(result){
+    btn.innerHTML=orig;
+    btn.disabled=false;
+    if(result.success){
+      alert('✅ Demande envoyée avec succès !');
+    } else {
+      alert('Erreur : '+(result.message||'Veuillez réessayer.'));
+    }
+  })
+  .catch(function(err){
+    btn.innerHTML=orig;
+    btn.disabled=false;
+    alert('Erreur réseau : '+err.message);
+  });
+}
+</script>
+</body>
+</html>
